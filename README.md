@@ -25,7 +25,7 @@ pnpm dlx @theholocron/cli new repo react my-repo \
 
 It creates `theholocron/my-repo` from this template, renames every `react-template` reference, installs the packages, runs `holocron sync` (the workflows, hooks and settings files this template leaves out) and runs `holocron setup` (branch rules, labels and teams).
 
-- The repository is public unless you pass `--no-open-source`, as above.
+- Say whether the repository is public with `--open-source` or `--no-open-source`. On a terminal you are asked (the default is private); with no terminal and neither flag the command stops.
 - `--org <name>` creates it under another owner, and `--help` lists every option.
 - `holocron setup` needs tokens: [Tokens](https://docs.theholocron.dev/holocron/tokens/) says which ones and where to keep them. Add `--no-verify` to skip the install, sync and setup and run them yourself.
 
@@ -96,22 +96,22 @@ function App() {
 
 <!-- holocron:development -->
 
-| Script                | Command                                     |
-| --------------------- | ------------------------------------------- |
-| `pnpm build`          | `vite build`                                |
-| `pnpm dev`            | `vite`                                      |
-| `pnpm preview`        | `vite preview --config vite.app.config.ts`  |
-| `pnpm start`          | `storybook dev -p 6006`                     |
-| `pnpm docs:dev`       | `astro dev`                                 |
-| `pnpm docs:build`     | `astro build`                               |
-| `pnpm docs:preview`   | `astro preview`                             |
-| `pnpm lint`           | `eslint . && stylelint "**/*.css"`          |
-| `pnpm test`           | `vitest`                                    |
-| `pnpm test:coverage`  | `vitest run --project storybook --coverage` |
-| `pnpm test:storybook` | `vitest run --project storybook --coverage` |
-| `pnpm test:cypress`   | `cypress open`                              |
-| `pnpm typecheck`      | `tsc --noEmit`                              |
-| `pnpm audit`          | `knip`                                      |
+| Script                | Command                                           |
+| --------------------- | ------------------------------------------------- |
+| `pnpm build`          | `vite build && tsc --project tsconfig.build.json` |
+| `pnpm dev`            | `vite`                                            |
+| `pnpm preview`        | `vite preview --config vite.app.config.ts`        |
+| `pnpm start`          | `storybook dev -p 6006`                           |
+| `pnpm docs:dev`       | `astro dev`                                       |
+| `pnpm docs:build`     | `astro build`                                     |
+| `pnpm docs:preview`   | `astro preview`                                   |
+| `pnpm lint`           | `eslint . && stylelint "**/*.css"`                |
+| `pnpm test`           | `vitest`                                          |
+| `pnpm test:coverage`  | `vitest run --project storybook --coverage`       |
+| `pnpm test:storybook` | `vitest run --project storybook --coverage`       |
+| `pnpm test:cypress`   | `cypress open`                                    |
+| `pnpm typecheck`      | `tsc --noEmit`                                    |
+| `pnpm audit`          | `knip`                                            |
 
 <!-- /holocron:development -->
 
