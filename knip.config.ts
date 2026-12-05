@@ -11,18 +11,25 @@ const config: KnipConfig = {
 			],
 			project: ["src/**/*.{ts,tsx,mdx}", "*.config.ts", "*.config.cjs"],
 			// standalone tool configs — not imported by project code
-			ignoreFiles: ["devmoji.config.cjs", "lighthouse.config.cjs", "stylelint.config.ts"],
+			ignoreFiles: ["lighthouse.config.cjs", "stylelint.config.ts"],
 			// astro.config.ts is the docs build config, not an Astro workspace — disable plugin
 			astro: false,
 		},
 	},
 	ignoreDependencies: [
+		// tool configs are not files here: the CLI falls back to the shared package (holocron run), which must stay installed
+		"@theholocron/prettier-config",
+		"@commitlint/cli",
+		"prettier",
 		// commitlint "extends" uses string shorthand
 		"@theholocron/commitlint-config",
 		"@theholocron",
 		// passed as --config arg to lint-staged binary in .husky/pre-commit
 		"@theholocron/lint-staged-config",
 		// loaded at runtime by the holocron plugin system — not a static import
+		"@theholocron/holocron-plugin-cloudflare",
+		"@theholocron/holocron-plugin-codecov",
+		"@theholocron/holocron-plugin-fern",
 		"@theholocron/holocron-plugin-github",
 		// skills referenced as strings in holocron.config.ts
 		"@theholocron/skills",

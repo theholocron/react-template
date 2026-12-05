@@ -1,23 +1,39 @@
-import type { HolocronConfig } from "@theholocron/cli";
 import { defineConfig } from "@theholocron/cli";
-import { compose, react, wikiCapability as wiki } from "@theholocron/holocron-config";
+import type { Capability } from "@theholocron/cli/presets";
+import { compose, withCapabilities } from "@theholocron/cli/presets";
+
+const { withDocs, withNode, withReact, withTypecheck, withWiki } = withCapabilities;
+
+// The docs site also publishes this template's Storybook under `/sandbox/`.
+const withStorybookDeploy: Capability = {
+	id: "storybook-deploy",
+	requires: ["docs"],
+	tasks: [{ name: "deploy-docs", with: { preview: true, storybook: [{ name: "" }] } }],
+};
 
 const preset = compose(
-	react({
+	withNode(),
+	withTypecheck(),
+	withReact({
 		test: {
 			"run-user-flow": true,
+			"wait-on-url": "http://localhost:5173",
 			"run-chromatic": {
 				projects: [{ tokenName: "default", workingDir: ".", buildScript: "build:storybook:chromatic" }],
 			},
 		},
 	}),
-	wiki()
+	withDocs(),
+	withStorybookDeploy,
+	withWiki()
 );
+
+// `holocron new repo` renames `react-template` and fills `<description>` and `<homepage>`; `holocron sync` then writes
+// the workflows, hooks and configs this template does not keep.
 export default defineConfig({
 	...preset,
-	description:
-		"A modern React template with pre-configured tools, best practices, and CI/CD setup for rapid project development.",
-	homepage: "https://docs.theholocron.dev/react-template/",
+	description: "<description>",
+	homepage: "<homepage>",
 	repo: {
 		...preset.repo,
 		name: "theholocron/react-template",
@@ -26,20 +42,10 @@ export default defineConfig({
 	},
 	tasks: [
 		...preset.tasks,
+		// The secret scan is no per-template decision: every repo made from a template runs it.
+		{ name: "scan:secrets", required: true },
 		{ name: "release", with: { "run-build": true } },
-		"sync",
-		{ name: "deploy", with: { docs: true, storybook: [{ name: "" }] } },
-	],
-	extraRequiredChecks: [
-		...(preset.extraRequiredChecks ?? []),
-		"Test / Run Storybook interaction tests",
-		"Test / Test Interactions and Accessibility",
-		"Test / Test User Flow (1)",
-		"Test / Test User Flow (2)",
-		"Test / Test Visual and Composition (default)",
-		"audit / Audit the bundle size",
-		"audit / Audit the performance",
-		"cypress: default-group (merge)",
+		"sync-repo",
 	],
 	providers: {
 		...preset.providers,
@@ -47,4 +53,4 @@ export default defineConfig({
 	},
 	agent: "claude",
 	skills: ["git-safety", "pr-workflow", "commit-standards", "security-review"],
-} satisfies HolocronConfig);
+});

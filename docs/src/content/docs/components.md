@@ -7,7 +7,7 @@ description: How to build and document components with this template.
 
 Each component lives in a feature directory under `src/` with its source, story, and tests co-located:
 
-```
+```text
 src/tasks/
 ├── TaskList.tsx
 ├── TaskList.story.tsx

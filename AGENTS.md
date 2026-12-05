@@ -3,8 +3,6 @@
 `CLAUDE.md` is a symlink to this file, so Claude, Codex, and every other agent
 read the same rules. Put durable, repo-wide agent guidance here.
 
-@../github-private/AGENTS.md
-
 ## What this repo is
 
 <description>

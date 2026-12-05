@@ -156,30 +156,22 @@ textarea {
 	box-shadow: none;
 	color: #2cc5d2;
 	margin-top: -1px;
-	font-family: percolate, monospace;
+	font-family:
+		-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji",
+		"Segoe UI Emoji";
 	font-style: normal;
 	font-weight: normal;
 	font-variant: normal;
 	text-transform: none;
 	line-height: 1;
-	content: "\e65e";
-}
-
-@font-face {
-	font-family: percolate;
-	src: url("/assets/icon/percolate.eot?-5w3um4");
-	src:
-		url("/icon/percolate.eot?#iefix5w3um4") format("embedded-opentype"),
-		url("/icon/percolate.woff?5w3um4") format("woff"),
-		url("/icon/percolate.ttf?5w3um4") format("truetype"),
-		url("/icon/percolate.svg?5w3um4") format("svg");
-	font-weight: normal;
-	font-style: normal;
+	content: "\2713";
 }
 
 [class^="icon-"],
 [class*=" icon-"] {
-	font-family: percolate, monospace;
+	font-family:
+		-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji",
+		"Segoe UI Emoji";
 	font-style: normal;
 	font-weight: normal;
 	font-variant: normal;
@@ -217,11 +209,11 @@ textarea {
 }
 
 .icon-star::before {
-	content: "\e608";
+	content: "\2605";
 }
 
 .icon-bell::before {
-	content: "\e662";
+	content: "\1F514";
 }
 
 /* delete button */
@@ -247,17 +239,17 @@ textarea {
 }
 
 .icon-trash::before {
-	content: "\e628";
+	content: "\1F5D1";
 }
 
 /* delete button */
 
 .icon-face-sad::before {
-	content: "\e60f";
+	content: "\2639";
 }
 
 .icon-check::before {
-	content: "\e65e";
+	content: "\2713";
 }
 
 .list-heading {

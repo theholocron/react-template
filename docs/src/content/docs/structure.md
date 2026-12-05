@@ -3,7 +3,7 @@ title: Project Structure
 description: An overview of the files and directories in the React template.
 ---
 
-```
+```text
 .
 ├── app/             # Smoke-test app harness (main.tsx, mocks)
 ├── docs/            # Documentation site source
